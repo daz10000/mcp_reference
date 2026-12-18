@@ -2,23 +2,55 @@
   "manifest_version": "0.3",
   "name": "EDIT this - XXX mcp proxy",
   "display_name": "EDIT THIS - your product name",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "description": "EDIT THIS .. Wraps a remote MCP streaming HTTP endpoint using local stdio via mcp-remote.",
   "author": {
     "name": "daz"
   },
   "server": {
     "type": "node",
-    "entry_point": "node_modules/mcp-remote/dist/proxy.js",
+    "entry_point": "server/proxy-wrapper.js",
     "mcp_config": {
       "command": "node",
       "args": [
-        "${__dirname}/node_modules/mcp-remote/dist/proxy.js",
-        "EDIT THIS .. http://xxx.xxx.xxx.xxx:5000/mcp",
-        "--transport",
-        "http-only",
-        "--allow-http"
-      ]
+        "${__dirname}/server/proxy-wrapper.js"
+      ],
+      "env": {
+        "REMOTE_MCP_URL": "${user_config.server_url}",
+        "REMOTE_TRANSPORT": "${user_config.transport}",
+        "REMOTE_ALLOW_HTTP": "${user_config.allow_http}",
+        "REMOTE_AUTH_BEARER_TOKEN": "${user_config.bearer_token}"
+      }
+    }
+  },
+  "user_config": {
+    "server_url": {
+      "type": "string",
+      "title": "MCP server URL",
+      "description": "The remote MCP endpoint, e.g. http://127.0.0.1:5000/mcp for this repo's server run locally.",
+      "default": "http://127.0.0.1:5000/mcp",
+      "required": true
+    },
+    "transport": {
+      "type": "string",
+      "title": "Transport",
+      "description": "http-only (streamable HTTP, what MapMcp serves), sse-only, http-first or sse-first.",
+      "default": "http-only",
+      "required": false
+    },
+    "allow_http": {
+      "type": "boolean",
+      "title": "Allow plain http to another machine",
+      "description": "Plain http to localhost always works. Turn this on only for a trusted private network or VPN.",
+      "default": false,
+      "required": false
+    },
+    "bearer_token": {
+      "type": "string",
+      "title": "Bearer token (optional)",
+      "description": "Sent as Authorization: Bearer <token>. Leave empty for no token, or when the server uses OAuth (mcp-remote then runs the browser sign-in itself).",
+      "sensitive": true,
+      "required": false
     }
   },
   "tools_generated": true,
