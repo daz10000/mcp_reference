@@ -11,7 +11,7 @@ Reference MCP server implemented in F# on ASP.NET Core with:
 
 ## Requirements
 
-- .NET SDK 9.0+
+- .NET SDK 10.0+
 
 ## Quick start
 
